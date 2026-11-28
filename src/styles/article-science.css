@@ -1,0 +1,140 @@
+.science-equation,
+.science-figure {
+  margin: 1.5rem 0;
+  border: 1px solid currentColor;
+  border-radius: 0.75rem;
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+}
+
+.science-equation {
+  overflow-x: auto;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+}
+
+.science-equation math {
+  min-width: max-content;
+}
+
+.science-figure figcaption {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+}
+
+.science-lanes,
+.science-coverage {
+  display: grid;
+  gap: 1rem;
+}
+
+.science-lanes > div,
+.science-coverage > div {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.science-lanes > div {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: 0.85rem;
+}
+
+.science-track {
+  height: 0.65rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.science-track span {
+  display: block;
+  width: var(--coverage);
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+}
+
+.science-plot {
+  position: relative;
+  isolation: isolate;
+  width: min(calc(100% - 3rem), 17rem);
+  aspect-ratio: 1;
+  margin: 0.5rem auto 2rem;
+  border-left: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to top, currentColor 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, currentColor 15%, transparent) 1px, transparent 1px),
+    linear-gradient(to top, color-mix(in srgb, currentColor 15%, transparent) 1px, transparent 1px);
+  background-size: 20% 20%;
+  font-size: 0.8rem;
+}
+
+.science-axis,
+.science-vector,
+.science-point,
+.science-origin {
+  position: absolute;
+}
+
+.science-axis-x {
+  right: 0;
+  top: 100%;
+  margin-top: 0.35rem;
+}
+
+.science-axis-y {
+  left: 0;
+  top: 50%;
+  transform: translate(calc(-100% - 0.35rem), -50%);
+  writing-mode: vertical-rl;
+}
+
+.science-origin {
+  top: 100%;
+  left: 0;
+  margin-top: 0.35rem;
+}
+
+.science-vector {
+  bottom: 0;
+  left: 0;
+  height: 0;
+  border-top: 2px solid;
+  transform: rotate(-45deg);
+  transform-origin: left center;
+}
+
+.science-vector::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-top: 2px solid;
+  border-right: 2px solid;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.science-vector-a {
+  width: 113.137%;
+}
+
+.science-vector-b {
+  width: 28.284%;
+  border-top: 4px dashed;
+}
+
+.science-point {
+  white-space: nowrap;
+}
+
+.science-point-a {
+  right: 20%;
+  bottom: calc(80% + 0.5rem);
+}
+
+.science-point-b {
+  left: calc(20% + 0.45rem);
+  bottom: calc(20% - 0.55rem);
+}
