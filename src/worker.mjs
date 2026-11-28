@@ -58,7 +58,7 @@ function indexingResponse(request, origin, path) {
     const declaration = '<?xml version="1.0" encoding="UTF-8"?>';
     body = path === '/sitemap-index.xml'
       ? `${declaration}<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>${origin}/sitemap.xml</loc></sitemap></sitemapindex>`
-      : `${declaration}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publishedRoutes.map(page => `<url><loc>${origin}${page}</loc></url>`).join('')}</urlset>`;
+      : `${declaration}<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publishedRoutes.map(({ path: page, lastmod }) => `<url><loc>${origin}${page}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`).join('')}</urlset>`;
     contentType = 'application/xml; charset=utf-8';
   }
   return new Response(request.method === 'HEAD' ? null : body, { headers: { 'Content-Type': contentType, 'Cache-Control': 'public, max-age=300', 'X-Content-Type-Options': 'nosniff' } });

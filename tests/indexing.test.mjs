@@ -11,10 +11,9 @@ for (const origin of ['https://swoovr.com']) {
     assert.ok(xml.includes(`<loc>${origin}/</loc>`));
     assert.ok(xml.includes(`<loc>${origin}/privacy/</loc>`));
     assert.equal((xml.match(/<url>/g) || []).length, routes.length);
-    for(const route of routes) assert.ok(xml.includes(`<loc>${origin}${route}</loc>`));
     assert.deepEqual(
-      [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]),
-      routes.map((route) => `${origin}${route}`),
+      [...xml.matchAll(/<url><loc>(.*?)<\/loc>(?:<lastmod>(.*?)<\/lastmod>)?<\/url>/g)].map(([, loc, lastmod]) => [loc, lastmod]),
+      routes.map(({ path, lastmod }) => [`${origin}${path}`, lastmod]),
       'sitemap must contain exactly the published routes',
     );
     const index = await worker.fetch(new Request(origin + '/sitemap-index.xml'), {});

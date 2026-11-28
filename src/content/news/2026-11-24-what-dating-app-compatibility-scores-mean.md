@@ -1,7 +1,7 @@
 ---
 title: "What does a dating app compatibility score actually mean?"
 description: "What relationship science says about matching by personality, and why Swoovr is exploring a way to compare what people say they want."
-date: 2026-11-28
+date: 2026-11-24
 draft: true
 category: "Product philosophy"
 author: Swoovr team

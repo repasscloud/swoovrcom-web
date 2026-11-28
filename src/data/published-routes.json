@@ -1,20 +1,63 @@
 [
-  "/",
-  "/about/",
-  "/beta/",
-  "/contact/",
-  "/how-it-works/",
-  "/news/",
-  "/news/a-place-for-the-first-hello/",
-  "/news/close-enough-to-meet/",
-  "/news/intentions-and-boundaries/",
-  "/news/meet-up-in-the-chat/",
-  "/news/verification-with-clear-meaning/",
-  "/news/why-adelaide-first/",
-  "/news/why-we-are-building-swoovr/",
-  "/privacy/",
-  "/referral/",
-  "/safety/",
-  "/venues/",
-  "/verification/"
+  {
+    "path": "/"
+  },
+  {
+    "path": "/about/"
+  },
+  {
+    "path": "/beta/"
+  },
+  {
+    "path": "/contact/"
+  },
+  {
+    "path": "/how-it-works/"
+  },
+  {
+    "path": "/news/"
+  },
+  {
+    "path": "/news/a-place-for-the-first-hello/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/news/close-enough-to-meet/",
+    "lastmod": "2026-11-08"
+  },
+  {
+    "path": "/news/intentions-and-boundaries/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/news/meet-up-in-the-chat/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/news/verification-with-clear-meaning/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/news/why-adelaide-first/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/news/why-we-are-building-swoovr/",
+    "lastmod": "2026-11-28"
+  },
+  {
+    "path": "/privacy/"
+  },
+  {
+    "path": "/referral/"
+  },
+  {
+    "path": "/safety/"
+  },
+  {
+    "path": "/venues/"
+  },
+  {
+    "path": "/verification/"
+  }
 ]
