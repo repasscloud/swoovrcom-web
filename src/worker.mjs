@@ -1,5 +1,6 @@
 import { json, readLimited, validEmail, isAllowedOrigin } from './http.mjs';
 import { handleEnquiry } from './enquiries.mjs';
+import { bannerSlot } from './site-banner.mjs';
 import publishedRoutes from './data/published-routes.json' with { type: 'json' };
 import config from '../site.config.json' with { type: 'json' };
 const ORIGINS = new Set(['https://swoovr.com']);
@@ -75,12 +76,15 @@ export default {
     if (path === '/api/waitlist') return handleWaitlist(request, env);
     if (path.startsWith('/api/')) return json(404, 'Not found.');
     const response = await env.ASSETS.fetch(request);
-    if (!origin || !response.ok || !response.headers.get('content-type')?.includes('text/html') || request.method === 'HEAD') return response;
+    if ((!origin && !local) || !response.ok || !response.headers.get('content-type')?.includes('text/html') || request.method === 'HEAD') return response;
     // Streaming rewrite avoids sharing a build-time canonical across hosts.
     const headers = new Headers(response.headers);
     headers.delete('etag'); headers.delete('content-length');
     const html = new Response(response.body, { status: response.status, statusText: response.statusText, headers });
-    return new HTMLRewriter()
+    // Swoovr issue 595: the site banner goes into the front page's slot at the edge (src/site-banner.mjs).
+    const rewriter = new HTMLRewriter().on('[data-site-banner]', bannerSlot(env));
+    if (!origin) return rewriter.transform(html);
+    return rewriter
       .on('link[rel="canonical"]', { element(element) {
         element.setAttribute('href', new URL(element.getAttribute('href'), origin).href);
       } })

@@ -1,4 +1,8 @@
 {
+  "siteBanner": {
+    "apiBaseUrl": "",
+    "timeoutMs": 1000
+  },
   "googleAnalyticsMeasurementIds": {
     "swoovr.com": "G-4RR4HKDZVP"
   },
