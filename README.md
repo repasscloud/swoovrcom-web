@@ -64,6 +64,12 @@ Only the corporate Google Analytics stream `G-4RR4HKDZVP` is configured. Tags lo
 
 Local unit/runtime tests cover API validation, encryption/decryption, failure handling, indexing and analytics consent. Run `npm run build` before `npm test`. Live Supabase, domain routing, GitHub build configuration and email campaigns require separate integration verification; local tests do not prove them.
 
+## Site banner
+
+The front page shows the announcement an Admin switches on for the website in Swoovr Admin › Announcements (Swoovr issue 595, D445). The Worker reads the Swoovr API's public `GET /api/site-banner?placement=website` (`200 { text, tone }` or `204`) when it serves `/`, and writes it into the page's `[data-site-banner]` slot as plain text, so visitors make no cross-origin request and the page doesn't shift. The read is cached at the edge for 60 seconds (as the API asks) and gives up after `siteBanner.timeoutMs` (1 second); a failed, slow or malformed answer removes the slot and the page loads as normal. It can't be dismissed. Tones: Info is ink with on-ink text, Warning `#F2B21B`/`#111111`, Critical `#C8102E`/`#FFFFFF` (`src/styles/site-banner.css`).
+
+The API origin is `siteBanner.apiBaseUrl` in `site.config.json` (https only; currently the UAT API, the only one that exists). A `SITE_BANNER_API_URL` Worker variable overrides it (for example `http://localhost:<port>` for local review against a local API); an empty value switches the banner off. No secret is involved.
+
 ## Corporate pages and Markdown news
 
 See the [corporate site guide](notes/corporate-site-guide.md) for local review, draft publication, JSON social/city configuration, contact and beta data, and automatic deployment migrations. Five articles are drafts; production builds and sitemaps exclude them. `api/waitlist.openapi.json` now covers both encrypted signup and enquiry endpoints.
