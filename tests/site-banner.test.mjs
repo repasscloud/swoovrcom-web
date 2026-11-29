@@ -9,7 +9,9 @@ const live = (body, init = {}) => new Response(JSON.stringify(body), { status: 2
 
 test('the banner source comes from site.config.json, can be overridden or switched off, and is never an insecure remote URL', () => {
   const configured = JSON.parse(readFileSync('site.config.json', 'utf8')).siteBanner.apiBaseUrl;
-  assert.equal(bannerSource({}), new URL('/api/site-banner?placement=website', configured).href);
+  // Off until the owner sets the production API origin: a UAT banner must never reach the public site.
+  assert.equal(configured, '');
+  assert.equal(bannerSource({}), null);
   assert.equal(bannerSource({ SITE_BANNER_API_URL: 'https://api.example.test' }), 'https://api.example.test/api/site-banner?placement=website');
   assert.equal(bannerSource({ SITE_BANNER_API_URL: 'http://localhost:5080' }), 'http://localhost:5080/api/site-banner?placement=website');
   for (const off of ['', 'not a url', 'http://api.example.test', 'https://user:secret@api.example.test', 'https://api.example.test/?x=1', 'ftp://api.example.test'])

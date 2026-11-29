@@ -1,6 +1,6 @@
 {
   "siteBanner": {
-    "apiBaseUrl": "https://api-uat.swoovr.app",
+    "apiBaseUrl": "",
     "timeoutMs": 1000
   },
   "googleAnalyticsMeasurementIds": {
