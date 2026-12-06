@@ -36,13 +36,19 @@ export async function readBanner(env = {}, fetchImpl = fetch) {
   const url = bannerSource(env);
   if (!url) return null;
   const timeout = Number(config.siteBanner?.timeoutMs) > 0 ? Number(config.siteBanner.timeoutMs) : DEFAULT_TIMEOUT_MS;
+  // An explicit timer rather than AbortSignal.timeout(): Node 22's version is unref'd, so a pending read doesn't keep the
+  // process alive and the test runner cancels it. Cleared in finally so a quick answer leaves no timer behind.
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(new DOMException('The site banner read timed out.', 'TimeoutError')), timeout);
   try {
-    const response = await fetchImpl(url, { headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(timeout), cf: { cacheTtl: 60 } });
+    const response = await fetchImpl(url, { headers: { Accept: 'application/json' }, signal: controller.signal, cf: { cacheTtl: 60 } });
     if (response.status !== 200 || !response.headers.get('content-type')?.includes('application/json')) return null;
     const body = await response.text();
     return body.length > 4096 ? null : parseBanner(JSON.parse(body));
   } catch {
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
