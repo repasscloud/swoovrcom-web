@@ -8,6 +8,7 @@ import photos from '../data/photos.json';
 import '../styles/global.css';
 import '../styles/signup.css';
 import '../styles/home.css';
+import '../styles/site-banner.css';
 const columns = Array.from({ length: 4 }, (_, column) => {
   return Array.from({ length: Math.max(4, Math.ceil(photos.length / 4)) }, (_, row) => photos[(row * 4 + column) % photos.length]).filter(Boolean);
 });
@@ -42,6 +43,8 @@ const columns = Array.from({ length: 4 }, (_, column) => {
   </head>
   <body>
     <Splash />
+    {/* Swoovr issue 595: the Worker fills this slot with the live website banner, or removes it (src/site-banner.mjs). */}
+    <div class="site-banner" data-site-banner hidden></div>
     <div class="landing">
       <div class="home-first-screen">
       <div class="home-header"><Header compact /></div>

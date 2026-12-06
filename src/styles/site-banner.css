@@ -1,0 +1,15 @@
+/* Swoovr issue 595 (swoovr D445): the site banner at the top of the front page. Fixed tone pairs, the same as the app:
+   Info is the Standard primary (ink with on-ink text); Warning and Critical are fixed colours that keep their contrast.
+   Written by the Worker into [data-site-banner]; plain text, not dismissible. */
+:root {
+  --site-banner-warning: #F2B21B;
+  --site-banner-on-warning: #111111;
+  --site-banner-critical: #C8102E;
+  --site-banner-on-critical: #FFFFFF;
+}
+.site-banner[hidden] { display: none; }
+.site-banner { position: relative; z-index: 3; background: var(--ink); color: var(--on-ink); }
+.site-banner[data-tone="warning"] { background: var(--site-banner-warning); color: var(--site-banner-on-warning); }
+.site-banner[data-tone="critical"] { background: var(--site-banner-critical); color: var(--site-banner-on-critical); }
+.site-banner-text { max-width: 1320px; margin: 0 auto; padding: 12px 6vw; font-size: 14px; font-weight: 600; line-height: 1.5; text-align: center; overflow-wrap: anywhere; }
+@media (forced-colors: active) { .site-banner { border-bottom: 1px solid CanvasText; } }
