@@ -2,7 +2,7 @@
 title: "You set the pace: who can message you, what photos arrive, and leading with words"
 description: "How Swoovr puts the person receiving a message in charge: chats that start with a request, an optional limit on unanswered messages, explicit photos that are off by default, and profiles that work without a photo."
 date: 2026-12-08
-draft: true
+draft: false
 category: "Trust & design"
 author: Swoovr team
 ---
